@@ -1,0 +1,114 @@
+{
+ "fable": {
+  "short": {
+   "output_tokens_median": 3859.5,
+   "usd_median": 0.084978,
+   "usd_total": 138.24
+  },
+  "long": {
+   "output_tokens_median": 17967.5,
+   "usd_median": 0.37446999999999997,
+   "usd_total": 409.09
+  }
+ },
+ "astra": {
+  "short": {
+   "output_tokens_median": 836.0,
+   "usd_median": 0.02202,
+   "usd_total": 29.41,
+   "reasoning_tokens_median": 805.0
+  },
+  "long": {
+   "output_tokens_median": 6445.0,
+   "usd_median": 0.142515,
+   "usd_total": 150.96,
+   "reasoning_tokens_median": 5167.0
+  }
+ },
+ "gemini": {
+  "short": {
+   "output_tokens_median": 10141.5,
+   "usd_median": null,
+   "usd_total": null
+  },
+  "long": {
+   "output_tokens_median": 34916.0,
+   "usd_median": null,
+   "usd_total": null
+  }
+ },
+ "astra63": {
+  "short": {
+   "output_tokens_median": 202.5,
+   "usd_median": null,
+   "usd_total": null,
+   "reasoning_tokens_median": 171.5
+  },
+  "long": {
+   "output_tokens_median": 2659.0,
+   "usd_median": null,
+   "usd_total": null,
+   "reasoning_tokens_median": 1359.0
+  }
+ },
+ "kimi_k31": {
+  "short": {
+   "output_tokens_median": 766.5,
+   "usd_median": 0.0108,
+   "usd_total": 13.1832
+  },
+  "long": {
+   "output_tokens_median": 6384.0,
+   "usd_median": 0.0691,
+   "usd_total": 69.8249
+  }
+ },
+ "hy4": {
+  "short": {
+   "output_tokens_median": 8102.0,
+   "usd_median": 0.0212,
+   "usd_total": 22.6305
+  },
+  "long": {
+   "output_tokens_median": 14997.0,
+   "usd_median": 0.0394,
+   "usd_total": 39.4973
+  }
+ },
+ "ling32": {
+  "short": {
+   "output_tokens_median": 644.5,
+   "usd_median": 0.0009,
+   "usd_total": 1.407
+  },
+  "long": {
+   "output_tokens_median": 7186.5,
+   "usd_median": 0.0072,
+   "usd_total": 7.1525
+  }
+ },
+ "deepseek_v41": {
+  "short": {
+   "output_tokens_median": 1739.0,
+   "usd_median": 0.0012,
+   "usd_total": 2.0437
+  },
+  "long": {
+   "output_tokens_median": 14702,
+   "usd_median": 0.0091,
+   "usd_total": 8.956
+  }
+ },
+ "inkling2": {
+  "short": {
+   "output_tokens_median": 876.0,
+   "usd_median": 0.0011,
+   "usd_total": 1.4239
+  },
+  "long": {
+   "output_tokens_median": 7478.5,
+   "usd_median": 0.0081,
+   "usd_total": 8.3699
+  }
+ }
+}
