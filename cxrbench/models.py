@@ -53,5 +53,5 @@ HOSTED = ['kimi_k31', 'hy4', 'ling32', 'deepseek_v41', 'inkling2']              
 
 
 def of_type(kind):
-    """Models of one type that answered our prompts, without GPT-6.3 Astra (appendix only)."""
+    """Models of one type, without GPT-6.3 Astra (appendix only) and MAIRA-2."""
     return [k for k, m in MODELS.items() if m.type == kind and k not in ('astra63', 'maira2')]

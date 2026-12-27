@@ -1,7 +1,9 @@
 """Findings in the grounded reports of MAIRA-2, which answers neither prompt.
 
-Each mention of a finding is judged on its own. It is negative if a negation applies to it, and an uncertain mention
-counts as positive. A report is positive for a finding if any mention is positive.
+Each mention of a finding is judged on its own. It is negative if the fixed rules read a negation for it, or if a
+nodule, mass, granuloma or calcification is named in the same phrase as an opacity. Otherwise it is positive, also
+when it is uncertain. A report is positive for a finding if any mention is positive. The README lists wordings that
+the rules read wrongly.
 """
 import re
 

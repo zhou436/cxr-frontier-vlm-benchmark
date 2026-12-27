@@ -9,11 +9,15 @@ description = "Scoring of vision-language models on chest X-rays"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
+authors = [{name = "Yijun Zhou"}]
 dependencies = ["numpy>=1.26", "scipy>=1.11"]
 
 [project.optional-dependencies]
 figures = ["matplotlib>=3.8"]
 test = ["pytest"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2612.33094"
 
 [tool.setuptools]
 packages = ["cxrbench"]

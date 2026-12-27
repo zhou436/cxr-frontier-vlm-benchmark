@@ -2,7 +2,7 @@
 
 Code and results for the paper "Frontier vision-language models match specialised models on chest X-rays and locate findings better" ([arXiv:2612.33094](https://arxiv.org/abs/2612.33094)).
 
-The repository contains the two prompts, the code that reads and scores the model answers, and the results behind the tables and figures. It contains no radiographs, no image identifiers, and no model answers.
+The repository contains the two prompts, the code that reads and scores the model answers, and the results behind the tables and figures. It contains no radiographs, image identifiers, labels or model answers from the study. The files in `examples` are made up.
 
 ## Install
 
@@ -43,7 +43,7 @@ Both scripts read only the `results` folder. The figures use the font Liberation
 | Short versus long prompt | `fig_prompt` | `results.json`: main, scores |
 | Radar chart | `fig_radar` | `results.json`: main, scores and localisation |
 
-The numbers in the text are in the `main` part of `results.json`:
+The following numbers in the text are in the `main` part of `results.json`:
 
 | Numbers | Entry |
 |---|---|
@@ -53,10 +53,10 @@ The numbers in the text are in the `main` part of `results.json`:
 | RSNA opacity against normal images and against other abnormalities | `scores`, model, prompt, `rsna_vs_normal` and `rsna_vs_other_abnormal` |
 | Decisions in the reports of MAIRA-2 | `scores`, `maira2` |
 | Repeated queries | `repeat` |
-| Comparison of access routes (other route minus main run) | `access_route` |
+| Second runs through the API or the CLI (second run minus main run). For GPT-6.2 Astra with the short prompt on the 144 Kermany images of the API rerun, both runs used the API. | `access_route` |
 | Answers that reached the output limit, median output tokens | `answers` |
 
-`results.json` holds unrounded values, and the ROC points are rounded to five decimals. The token medians in `answers` cover the images of their set (1,000 in `main`), those in `access_route` cover the images sent through both routes, and those in `cost.json` cover all 1,002 images. The Holm correction is applied separately to the three comparisons with each classifier and the six with the two MedGemma models. `cxrbench/models.py` lists the models and the names used for them in the files.
+`results.json` holds unrounded values, and the ROC points are rounded to five decimals. The token medians in `answers` cover the images of their set (1,000 in `main`), those in `access_route` cover the images in each comparison, and those in `cost.json` cover all 1,002 images. The Holm correction is applied separately to the three comparisons with each classifier and the six with the two MedGemma models. `cxrbench/models.py` lists the models and the names used for them in the files.
 
 The repository does not rebuild the study design figure, the figure with example radiographs, and the tables that describe the models and their training data. `cost.json` stores medians and totals only, and the token counts and prices of single answers are not included. The input token counts quoted in the paper and the cost reported by the Claude CLI are not included either.
 
@@ -103,8 +103,8 @@ One image per patient is used wherever the dataset identifies patients. The imag
 - A score is reported only if at least 90% of the answers are readable. For MAIRA-2 this holds for the positive and the negative images separately, and for the sensitivity by pneumothorax size within each size.
 - Under the long prompt, the opacity score is the highest probability given for pneumonia, consolidation, or infiltration.
 - PTX-498 sensitivity uses the lowest threshold with at least 90% specificity on the NIH images without pneumothorax. The bootstrap sets this threshold again in every draw. The 90% rule applies to the PTX-498 images and to the NIH images without pneumothorax. A draw in which no threshold reaches 90% specificity counts as a sensitivity of 0. The NIH sensitivity at the same threshold also needs 90% readable answers and counts an unreadable answer as a miss.
-- Boxes are merged into one region per image before the IoU is computed. An image without a box has an IoU of 0.
-- Confidence intervals use 2,000 bootstrap draws within each class. On RSNA, the normal images and the images with other abnormalities are drawn separately. If the estimated variance of an AUROC difference is zero, the paired test gives a p-value of 1 for a difference of zero and no p-value otherwise. The bootstrap and the shuffled-box control with its 200 permutations use the seed 20261201.
+- Boxes are merged into one region per image before the IoU is computed. An image without a box has an IoU of 0. Boxes count even if the probability in the same answer is unreadable, unless the answer reached the output limit.
+- Confidence intervals use 2,000 bootstrap draws within each class. On RSNA, the normal images and the images with other abnormalities are drawn separately. If the estimated variance of an AUROC difference is zero, the paired test gives a p-value of 1 for a difference of zero and no p-value otherwise. The bootstrap and the shuffled-box control with its 200 permutations use the seed 20261201. The shuffled-box control moves boxes only within a view or hospital, so it leaves out a view or hospital with a single image.
 - Repeated queries: an unreadable answer gets the worst rank in the AUROC and is left out of the other measures.
 - The findings in the reports of MAIRA-2 are matched by fixed text rules, which do not cover every wording. For example, `Pneumothorax is no longer seen` is read as present, and `No effusion, possible small pneumothorax` and `No effusion, cannot exclude a small pneumothorax` as absent.
 
@@ -123,7 +123,7 @@ One image per patient is used wherever the dataset identifies patients. The imag
 
 ## Acknowledgements
 
-Part of the API costs was covered by credits from OpenAI and Anthropic. Neither company had any role in this work.
+This research was conducted at the Singapore-ETH Centre and is supported by the National Research Foundation, Prime Minister's Office, Singapore under its CREATE programme. Part of the API costs was covered by credits from OpenAI and Anthropic that came with paid subscriptions. Neither company had any role in the study design, analysis or writing.
 
 ## Licence
 
