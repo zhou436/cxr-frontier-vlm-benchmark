@@ -123,7 +123,7 @@ One image per patient is used wherever the dataset identifies patients. The imag
 
 ## Acknowledgements
 
-This research was conducted at the Singapore-ETH Centre and is supported by the National Research Foundation, Prime Minister's Office, Singapore under its CREATE programme. Part of the API costs was covered by credits from OpenAI and Anthropic that came with paid subscriptions. Neither company had any role in the study design, analysis or writing.
+This research was conducted at the Singapore-ETH Centre and is supported by the National Research Foundation, Prime Minister's Office, Singapore under its CREATE programme. Part of the API costs was covered by credits from OpenAI and Anthropic that came with paid subscriptions. Google provided six months of complimentary access to Antigravity through its scientific research programme; we used Gemini through the Antigravity CLI, not the Gemini API. None of the three companies was involved in the study design, analysis or writing.
 
 ## Licence
 
