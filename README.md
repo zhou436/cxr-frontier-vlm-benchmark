@@ -1,6 +1,6 @@
 # Frontier vision-language models on chest X-rays
 
-Code and results for the paper "Frontier vision-language models match specialised models on chest X-rays and locate findings better".
+Code and results for the paper "Frontier vision-language models match specialised models on chest X-rays and locate findings better" ([arXiv:2612.33094](https://arxiv.org/abs/2612.33094)).
 
 The repository contains the two prompts, the code that reads and scores the model answers, and the results behind the tables and figures. It contains no radiographs, no image identifiers, and no model answers.
 
@@ -114,9 +114,16 @@ One image per patient is used wherever the dataset identifies patients. The imag
 @misc{zhou2026frontier,
   title  = {Frontier vision-language models match specialised models on chest X-rays and locate findings better},
   author = {Zhou, Yijun and Hoefler, Torsten and Helgason, Benedikt},
-  year   = {2026}
+  year   = {2026},
+  eprint = {2612.33094},
+  archivePrefix = {arXiv},
+  url    = {https://arxiv.org/abs/2612.33094}
 }
 ```
+
+## Acknowledgements
+
+Part of the API costs was covered by credits from OpenAI and Anthropic. Neither company had any role in this work.
 
 ## Licence
 
